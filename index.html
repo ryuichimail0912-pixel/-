@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2833">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="菊陽町災害監視">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>菊陽町 災害監視</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>菊陽町 災害監視</h1>
+      <p>熊本県菊陽町 / 気象庁データ監視</p>
+    </div>
+    <button id="refreshButton" class="primary">更新</button>
+  </header>
+
+  <main>
+    <section class="status-panel">
+      <div id="riskBadge" class="risk-badge low">低</div>
+      <div class="status-copy">
+        <h2 id="riskTitle">危険度：低</h2>
+        <p id="riskMessage">初回確認を待っています。</p>
+        <p id="lastChecked">最終確認：未確認</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <div class="section-head">
+          <h2>今後のリスク見通し</h2>
+          <span id="nextCheck">次回確認：未設定</span>
+        </div>
+        <div id="outlook" class="outlook"></div>
+      </article>
+
+      <article class="panel">
+        <h2>判定根拠</h2>
+        <ul id="reasons" class="reason-list"></ul>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>現在の通知対象</h2>
+        <div id="activeEvents" class="event-list"></div>
+      </article>
+
+      <article class="panel">
+        <h2>設定</h2>
+        <div class="settings">
+          <label>通常監視頻度
+            <select id="intervalMinutes">
+              <option value="15">15分</option>
+              <option value="30">30分</option>
+              <option value="60" selected>60分</option>
+            </select>
+          </label>
+          <label class="check"><input id="shortenWhenRisky" type="checkbox" checked> リスク上昇時は30分以内に短縮</label>
+          <label class="check"><input id="notifyWarnings" type="checkbox" checked> 警報・特別警報を通知</label>
+          <label class="check"><input id="notifyEvacuation" type="checkbox" checked> 避難情報を通知</label>
+          <button id="notificationButton">通知を許可</button>
+          <p id="notificationStatus" class="help-text">通知状態：未確認</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>通知履歴</h2>
+        <button id="clearHistoryButton" class="secondary">履歴消去</button>
+      </div>
+      <div id="history" class="event-list"></div>
+    </section>
+
+    <section class="panel source-panel">
+      <h2>データ取得元</h2>
+      <p>気象庁 防災情報JSONを取得し、菊陽町コード <code>4340400</code> に該当する警報・注意報を判定します。</p>
+      <a href="https://www.jma.go.jp/bosai/warning/data/warning/430000.json" target="_blank" rel="noreferrer">気象庁 熊本県警報・注意報JSON</a>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

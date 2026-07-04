@@ -1,0 +1,25 @@
+{
+  "name": "菊陽町 災害監視",
+  "short_name": "菊陽防災",
+  "description": "熊本県菊陽町の気象警報を監視し、避難所受付担当者へ早期通知するPWA",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#0f2833",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
