@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#175cd3" />
+    <meta
+      name="description"
+      content="ChatGPT用の画像作成依頼を整え、生成画像を端末内に保存する無料の作業サイト"
+    />
+    <title>イラスト作成ノート</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="イラスト作成ノート ホーム">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>
+          <strong>イラスト作成ノート</strong>
+          <small>ChatGPT画像作成サポート</small>
+        </span>
+      </a>
+      <nav aria-label="ページ内メニュー">
+        <a href="#create">依頼を作る</a>
+        <a href="#library">保存画像</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">API料金なし・この端末だけに保存</p>
+          <h1 id="hero-title">画像の依頼から保存まで、<br />迷わずひとつの画面で。</h1>
+          <p class="hero-copy">
+            作りたい内容を入力すると、ChatGPTへ渡す文章を自動で整えます。生成後の画像と依頼内容は、このブラウザの中だけに保存されます。
+          </p>
+        </div>
+        <ol class="flow" aria-label="利用手順">
+          <li><span>1</span>依頼内容を入力</li>
+          <li><span>2</span>文章をコピー</li>
+          <li><span>3</span>ChatGPTで生成</li>
+          <li><span>4</span>画像を登録</li>
+        </ol>
+      </section>
+
+      <aside class="notice" role="note">
+        <span aria-hidden="true">🔒</span>
+        <div>
+          <strong>入力内容と画像はGitHubや外部サーバーへ送信しません</strong>
+          <p>会社の機密情報、個人情報、未公開資料はChatGPTへ入力しないでください。</p>
+        </div>
+      </aside>
+
+      <section id="create" class="workspace" aria-labelledby="create-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-number">STEP 1–2</p>
+            <h2 id="create-title">画像作成の依頼を整える</h2>
+          </div>
+          <button id="reset-form" class="button ghost" type="button">入力をリセット</button>
+        </div>
+
+        <div class="create-grid">
+          <form id="prompt-form" class="panel form-panel">
+            <div class="field full">
+              <label for="title">管理用タイトル <span>必須</span></label>
+              <input id="title" name="title" required maxlength="80" placeholder="例：秋のイベント案内用イラスト" />
+            </div>
+
+            <div class="field full">
+              <label for="subject">何を描きたいですか？ <span>必須</span></label>
+              <textarea id="subject" name="subject" required maxlength="600" rows="4" placeholder="例：紅葉した公園で、親子が楽しそうに散歩している様子"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="purpose">用途</label>
+              <select id="purpose" name="purpose">
+                <option value="Webサイト・SNS掲載用">Webサイト・SNS</option>
+                <option value="チラシ・ポスター用">チラシ・ポスター</option>
+                <option value="プレゼンテーション資料用">プレゼン資料</option>
+                <option value="案内・説明資料用">案内・説明資料</option>
+                <option value="アイコン・挿絵用">アイコン・挿絵</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="style">表現スタイル</label>
+              <select id="style" name="style">
+                <option value="親しみやすいフラットイラスト">親しみやすいフラット</option>
+                <option value="やわらかな手描きイラスト">やわらかな手描き</option>
+                <option value="シンプルな線画">シンプルな線画</option>
+                <option value="明るい水彩イラスト">明るい水彩</option>
+                <option value="写実的な写真風">写実的な写真風</option>
+                <option value="インフォグラフィック風">インフォグラフィック</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="mood">雰囲気</label>
+              <select id="mood" name="mood">
+                <option value="明るく、安心感があり、親しみやすい">明るく親しみやすい</option>
+                <option value="落ち着いていて、信頼感がある">落ち着き・信頼感</option>
+                <option value="楽しく、元気で、活気がある">楽しく元気</option>
+                <option value="上品で、清潔感がある">上品・清潔感</option>
+                <option value="自然で、あたたかみがある">自然・あたたかい</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="colors">色の希望</label>
+              <input id="colors" name="colors" maxlength="120" placeholder="例：青と緑を中心に、明るく" />
+            </div>
+
+            <div class="field">
+              <label for="ratio">縦横比</label>
+              <select id="ratio" name="ratio">
+                <option value="横長（16:9）">横長（16:9）</option>
+                <option value="横長（3:2）">横長（3:2）</option>
+                <option value="正方形（1:1）">正方形（1:1）</option>
+                <option value="縦長（4:5）">縦長（4:5）</option>
+                <option value="縦長（9:16）">縦長（9:16）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="text-in-image">画像内の文字</label>
+              <input id="text-in-image" name="textInImage" maxlength="160" placeholder="文字なし／入れたい文字を入力" />
+            </div>
+
+            <div class="field full">
+              <label for="details">必ず入れたい要素</label>
+              <textarea id="details" name="details" maxlength="400" rows="3" placeholder="例：幅広い年代の人物、段差のない歩道、背景に公共施設"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="avoid">避けたい表現</label>
+              <textarea id="avoid" name="avoid" maxlength="300" rows="2" placeholder="例：企業ロゴ、特定のキャラクター、暗い雰囲気"></textarea>
+            </div>
+          </form>
+
+          <div class="panel prompt-panel">
+            <div class="panel-title">
+              <div>
+                <span class="status-dot" aria-hidden="true"></span>
+                <h3>ChatGPTへ渡す文章</h3>
+              </div>
+              <span id="prompt-count" class="count">0文字</span>
+            </div>
+            <div id="prompt-preview" class="prompt-preview" tabindex="0" aria-label="生成されたプロンプト"></div>
+            <div class="action-stack">
+              <button id="copy-prompt" class="button primary" type="button">
+                <span aria-hidden="true">▣</span>文章をコピー
+              </button>
+              <a class="button secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+                ChatGPTを開く <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="helper">ChatGPTを開いたら、コピーした文章を貼り付けて画像を作成してください。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="upload-section" aria-labelledby="upload-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-number">STEP 3–4</p>
+            <h2 id="upload-title">完成した画像を登録する</h2>
+          </div>
+        </div>
+
+        <div class="upload-grid">
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="画像を選択またはドロップ">
+            <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+            <div id="drop-placeholder">
+              <span class="upload-icon" aria-hidden="true">⇧</span>
+              <strong>画像をここへドラッグ</strong>
+              <p>またはクリックして画像を選択</p>
+              <small>PNG・JPG・WebP・GIF／1枚20MBまで</small>
+            </div>
+            <img id="upload-preview" alt="登録する画像のプレビュー" hidden />
+          </div>
+          <div class="save-card">
+            <h3>一緒に保存される内容</h3>
+            <ul>
+              <li>画像ファイル</li>
+              <li>管理用タイトル</li>
+              <li>ChatGPTへ渡した文章</li>
+              <li>登録日時</li>
+            </ul>
+            <button id="save-image" class="button primary" type="button" disabled>この端末に保存</button>
+            <p id="storage-note" class="helper">保存先：このブラウザ内（外部送信なし）</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="library" class="library" aria-labelledby="library-title">
+        <div class="section-heading library-heading">
+          <div>
+            <p class="section-number">LIBRARY</p>
+            <h2 id="library-title">保存した画像</h2>
+          </div>
+          <div class="backup-actions">
+            <button id="export-data" class="button ghost" type="button">バックアップを書き出す</button>
+            <button id="import-data" class="button ghost" type="button">バックアップを復元</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden />
+          </div>
+        </div>
+
+        <div class="library-toolbar">
+          <label class="search-box">
+            <span class="sr-only">保存画像を検索</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="タイトルや依頼内容を検索" />
+          </label>
+          <p id="record-count" aria-live="polite">0件</p>
+        </div>
+
+        <div id="gallery" class="gallery"></div>
+        <div id="empty-state" class="empty-state">
+          <span aria-hidden="true">▧</span>
+          <h3>保存した画像はまだありません</h3>
+          <p>上のフォームから最初の画像を登録してみましょう。</p>
+          <a class="button secondary" href="#create">依頼を作る</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>イラスト作成ノート</p>
+      <p>データはこの端末のブラウザ内だけに保存されます。</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="detail-dialog" class="detail-dialog">
+      <button id="close-dialog" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>
