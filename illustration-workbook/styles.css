@@ -22,9 +22,39 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.65; }
+body.locked { overflow: hidden; }
+body.locked > :not(.access-gate) { display: none !important; }
 button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
+
+.access-gate {
+  display: none;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(20, 184, 196, .22), transparent 28%),
+    radial-gradient(circle at 86% 80%, rgba(23, 92, 211, .27), transparent 31%),
+    linear-gradient(145deg, #091a32, #10376a);
+}
+body.locked .access-gate { display: grid; }
+.gate-card {
+  width: min(440px, 100%);
+  padding: 38px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 28px 90px rgba(2, 12, 28, .38);
+}
+.gate-mark { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 24px; border-radius: 17px; color: white; background: linear-gradient(140deg, var(--blue), var(--cyan)); font-size: 28px; box-shadow: 0 10px 26px rgba(23, 92, 211, .25); }
+.gate-card h1 { margin: 0; font-size: 32px; letter-spacing: -.03em; }
+.gate-copy { margin: 8px 0 25px; color: var(--muted); }
+.gate-card label { display: block; margin-bottom: 7px; color: #30415c; font-size: 13px; font-weight: 800; }
+.gate-card input { height: 49px; }
+.gate-card .button { width: 100%; min-height: 48px; margin-top: 5px; }
+.gate-card small { display: block; margin-top: 16px; color: #7b899b; text-align: center; }
+.gate-error { min-height: 25px; margin: 6px 0 0; color: var(--danger); font-size: 13px; font-weight: 700; }
 
 .topbar {
   position: sticky;
@@ -48,6 +78,8 @@ a { color: inherit; }
 nav { display: flex; gap: 24px; }
 nav a { color: #41516a; font-size: 14px; font-weight: 700; text-decoration: none; }
 nav a:hover { color: var(--blue); }
+.lock-button { padding: 7px 12px; border: 1px solid #cbd6e5; border-radius: 9px; color: #52627a; background: white; cursor: pointer; font-size: 12px; font-weight: 800; }
+.lock-button:hover { border-color: var(--blue); color: var(--blue); }
 
 main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
 .hero { display: grid; grid-template-columns: 1.35fr .65fr; gap: 54px; align-items: center; padding: 72px 0 48px; }
@@ -167,6 +199,8 @@ footer p { margin: 0; }
   .brand-mark { width: 38px; height: 38px; }
   .brand strong { font-size: 15px; }
   .brand small, nav { display: none; }
+  .gate-card { padding: 28px 22px; }
+  .gate-card h1 { font-size: 27px; }
   main { width: min(100% - 24px, 1180px); }
   .hero { padding: 38px 0 32px; }
   h1 { font-size: 34px; }
