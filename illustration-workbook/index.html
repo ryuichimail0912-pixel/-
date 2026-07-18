@@ -12,7 +12,29 @@
     <link rel="stylesheet" href="./styles.css" />
     <script src="./app.js" defer></script>
   </head>
-  <body>
+  <body class="locked">
+    <section id="access-gate" class="access-gate" aria-labelledby="access-title">
+      <form id="access-form" class="gate-card">
+        <span class="gate-mark" aria-hidden="true">✦</span>
+        <p class="eyebrow">PRIVATE WORKSPACE</p>
+        <h1 id="access-title">イラスト作成ノート</h1>
+        <p class="gate-copy">利用するには簡易合言葉を入力してください。</p>
+        <label for="access-password">簡易合言葉</label>
+        <input
+          id="access-password"
+          name="accessPassword"
+          type="password"
+          required
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="合言葉を入力"
+        />
+        <p id="access-error" class="gate-error" role="alert" aria-live="polite"></p>
+        <button id="access-submit" class="button primary" type="submit">サイトを開く</button>
+        <small>この機能は一般の閲覧を避けるための簡易ロックです。</small>
+      </form>
+    </section>
+
     <header class="topbar">
       <a class="brand" href="#top" aria-label="イラスト作成ノート ホーム">
         <span class="brand-mark" aria-hidden="true">✦</span>
@@ -25,6 +47,7 @@
         <a href="#create">依頼を作る</a>
         <a href="#library">保存画像</a>
       </nav>
+      <button id="lock-site" class="lock-button" type="button">再ロック</button>
     </header>
 
     <main id="top">
