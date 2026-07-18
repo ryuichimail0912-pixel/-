@@ -5,6 +5,8 @@ const DB_VERSION = 1;
 const STORE_NAME = "images";
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const ACCEPTED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
+const ACCESS_HASH = "cf245b7ecb7e8e1d4f44ae72055b1085656fe0ead376c09b631d3e48e182f6b3";
+const ACCESS_SESSION_KEY = "illustration-workbook-unlocked";
 
 const $ = (selector) => document.querySelector(selector);
 const form = $("#prompt-form");
@@ -20,11 +22,74 @@ const emptyState = $("#empty-state");
 const searchInput = $("#search");
 const detailDialog = $("#detail-dialog");
 const dialogContent = $("#dialog-content");
+const accessForm = $("#access-form");
+const accessPassword = $("#access-password");
+const accessError = $("#access-error");
+const accessSubmit = $("#access-submit");
 
 let selectedFile = null;
 let selectedPreviewUrl = null;
 let records = [];
 let toastTimer = null;
+let failedAccessAttempts = 0;
+
+async function hashText(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function unlockSite() {
+  sessionStorage.setItem(ACCESS_SESSION_KEY, "yes");
+  document.body.classList.remove("locked");
+  accessPassword.value = "";
+  accessError.textContent = "";
+  window.setTimeout(() => $("#title").focus(), 0);
+}
+
+if (sessionStorage.getItem(ACCESS_SESSION_KEY) === "yes") {
+  document.body.classList.remove("locked");
+} else {
+  window.setTimeout(() => accessPassword.focus(), 0);
+}
+
+accessForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  accessSubmit.disabled = true;
+  accessError.textContent = "確認しています…";
+
+  try {
+    const enteredHash = await hashText(accessPassword.value);
+    if (enteredHash === ACCESS_HASH) {
+      failedAccessAttempts = 0;
+      unlockSite();
+      return;
+    }
+
+    failedAccessAttempts += 1;
+    accessPassword.value = "";
+    accessError.textContent = "合言葉が違います。もう一度確認してください。";
+    if (failedAccessAttempts >= 5) {
+      accessError.textContent = "入力回数が多いため、5秒後に再試行できます。";
+      await new Promise((resolve) => window.setTimeout(resolve, 5000));
+      failedAccessAttempts = 0;
+    }
+    accessPassword.focus();
+  } catch (error) {
+    console.error(error);
+    accessError.textContent = "確認処理に失敗しました。ページを再読み込みしてください。";
+  } finally {
+    accessSubmit.disabled = false;
+  }
+});
+
+$("#lock-site").addEventListener("click", () => {
+  sessionStorage.removeItem(ACCESS_SESSION_KEY);
+  document.body.classList.add("locked");
+  accessPassword.value = "";
+  accessError.textContent = "";
+  accessPassword.focus();
+});
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
