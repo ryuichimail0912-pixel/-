@@ -5,7 +5,7 @@ const DB_VERSION = 1;
 const STORE_NAME = "images";
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const ACCEPTED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
-const ACCESS_HASH = "cf245b7ecb7e8e1d4f44ae72055b1085656fe0ead376c09b631d3e48e182f6b3";
+const ACCESS_HASH = "88eaa28fe348477777ce587e1243d9cd2942e8063875c89db17a5d2dc979011d";
 const ACCESS_SESSION_KEY = "illustration-workbook-unlocked";
 
 const $ = (selector) => document.querySelector(selector);
